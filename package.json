@@ -42,16 +42,16 @@
 		"test": "npm run lint && npm run types && npm run unit && npm run build"
 	},
 	"devDependencies": {
-		"@prismicio/client": "^7.23.0",
+		"@prismicio/client": "^7.23.1",
 		"@prismicio/mock": "^0.7.2",
-		"@types/node": "^26.6.6",
-		"@vitest/coverage-v8": "^5.1.0",
-		"msw": "^3.0.3",
-		"oxfmt": "^0.76.0",
-		"oxlint": "^1.91.0",
-		"tsdown": "^0.23.5",
+		"@types/node": "^26.6.12",
+		"@vitest/coverage-v8": "^5.1.2",
+		"msw": "^3.0.10",
+		"oxfmt": "^0.82.0",
+		"oxlint": "^1.97.0",
+		"tsdown": "^0.23.10",
 		"typescript": "^7.0.2",
-		"vitest": "^5.1.0"
+		"vitest": "^5.1.2"
 	},
 	"peerDependencies": {
 		"@prismicio/client": ">=7"
