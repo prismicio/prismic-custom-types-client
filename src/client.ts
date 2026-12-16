@@ -20,9 +20,9 @@ export type CustomTypesClientConfig = {
 	repositoryName: string
 
 	/**
-	 * The host of the Prismic platform the repository lives on, such as `"eu.prismic.io"`,
-	 * `"wroom.io"` or `"localhost:8080"`. It is a hostname with an optional port, without a protocol
-	 * (`"eu.prismic.io"`, not `"https://eu.prismic.io"`).
+	 * The host of the Prismic platform the repository lives on, such as `"eu.prismic.io"`. It is a
+	 * hostname with an optional port, without a protocol (`"eu.prismic.io"`, not
+	 * `"https://eu.prismic.io"`).
 	 *
 	 * @defaultValue `"prismic.io"`
 	 */

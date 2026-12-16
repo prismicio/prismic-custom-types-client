@@ -52,17 +52,15 @@ it("uses the default endpoint if none is provided", () => {
 	expect(client.endpoint).toBe("https://customtypes.prismic.io")
 })
 
-it("builds the default endpoint from the host", () => {
-	for (const [host, endpoint] of [
-		["eu.prismic.io", "https://customtypes.eu.prismic.io"],
-		["wroom.test", "http://customtypes.wroom.test"],
-		["localhost:8080", "http://customtypes.localhost:8080"],
-		["wroom.io", "https://customtypes.wroom.io"],
-	]) {
-		const client = createClient({ repositoryName: "repositoryName", token: "token", host })
-		expect(client.host).toBe(host)
-		expect(client.endpoint).toBe(endpoint)
-	}
+it.each([
+	["eu.prismic.io", "https://customtypes.eu.prismic.io"],
+	["wroom.io", "https://customtypes.wroom.io"],
+	["wroom.test", "http://customtypes.wroom.test"],
+	["localhost:8080", "http://customtypes.localhost:8080"],
+])("builds the default endpoint from the host %s", (host, endpoint) => {
+	const client = createClient({ repositoryName: "repositoryName", token: "token", host })
+	expect(client.host).toBe(host)
+	expect(client.endpoint).toBe(endpoint)
 })
 
 it("prefers the endpoint over the host", () => {
