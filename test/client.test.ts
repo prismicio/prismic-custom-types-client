@@ -76,6 +76,17 @@ it("prefers the endpoint over the host", () => {
 	expect(client.endpoint).toBe("https://example.com")
 })
 
+it("infers the host from a Custom Types API endpoint", () => {
+	for (const [endpoint, host] of [
+		["https://customtypes.eu.prismic.io", "eu.prismic.io"],
+		["http://customtypes.localhost:8080/", "localhost:8080"],
+		["https://proxy.example.com", "prismic.io"],
+	]) {
+		const client = createClient({ repositoryName: "repositoryName", token: "token", endpoint })
+		expect(client.host).toBe(host)
+	}
+})
+
 it("supports custom endpoints that include /customtypes (for backwards compatiblity)", () => {
 	const client = createClient({
 		repositoryName: "repositoryName",
