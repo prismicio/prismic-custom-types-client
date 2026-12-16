@@ -20,16 +20,17 @@ export type CustomTypesClientConfig = {
 	repositoryName: string
 
 	/**
-	 * The host of the Prismic platform the repository lives on, such as `"eu.prismic.io"`. It is a
-	 * hostname with an optional port, without a protocol.
+	 * The host of the Prismic platform the repository lives on, such as `"eu.prismic.io"`,
+	 * `"wroom.io"` or `"localhost:8080"`. It is a hostname with an optional port, without a protocol
+	 * (`"eu.prismic.io"`, not `"https://eu.prismic.io"`).
 	 *
 	 * @defaultValue `"prismic.io"`
 	 */
 	host?: string
 
 	/**
-	 * The Prismic Custom Types API endpoint for the repository. Use it only for a proxy. If no value
-	 * is provided, the endpoint is `https://customtypes.<host>`.
+	 * The Prismic Custom Types API endpoint for the repository, such as a proxy. If no value is
+	 * provided, the endpoint is `https://customtypes.<host>`.
 	 */
 	endpoint?: string
 
@@ -109,8 +110,8 @@ export class CustomTypesClient {
 	repositoryName: string
 
 	/**
-	 * The host of the Prismic platform the repository lives on, such as `"eu.prismic.io"`. Without a
-	 * `host` option, it comes from an `endpoint` of the form `https://customtypes.<host>`.
+	 * The host of the Prismic platform the repository lives on, such as `"eu.prismic.io"`. It is not
+	 * used when `endpoint` is set.
 	 *
 	 * @defaultValue `"prismic.io"`
 	 */
@@ -147,8 +148,7 @@ export class CustomTypesClient {
 	/** Create a client for the Prismic Custom Types API. */
 	constructor(config: CustomTypesClientConfig) {
 		this.repositoryName = config.repositoryName
-		this.host =
-			config.host || config.endpoint?.match(/^https?:\/\/customtypes\.([^/]+)/)?.[1] || "prismic.io"
+		this.host = config.host || "prismic.io"
 		const protocol = /(^|\.)(test|localhost)(:\d+)?$/.test(this.host) ? "http" : "https"
 		this.endpoint = config.endpoint || `${protocol}://customtypes.${this.host}`
 		this.token = config.token
