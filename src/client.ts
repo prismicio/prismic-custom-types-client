@@ -14,9 +14,6 @@ import {
 } from "./errors"
 import type { AbortSignalLike, FetchLike, RequestInitLike } from "./types"
 
-/** The default host of the Prismic platform. */
-const DEFAULT_HOST = "prismic.io"
-
 /** Configuration for creating a `CustomTypesClient`. */
 export type CustomTypesClientConfig = {
 	/** Name of the Prismic repository. */
@@ -149,10 +146,9 @@ export class CustomTypesClient {
 	/** Create a client for the Prismic Custom Types API. */
 	constructor(config: CustomTypesClientConfig) {
 		this.repositoryName = config.repositoryName
-		this.host = config.host || DEFAULT_HOST
-		this.endpoint =
-			config.endpoint ||
-			`${/(^|\.)(test|localhost)(:\d+)?$/.test(this.host) ? "http" : "https"}://customtypes.${this.host}`
+		this.host = config.host || "prismic.io"
+		const protocol = /(^|\.)(test|localhost)(:\d+)?$/.test(this.host) ? "http" : "https"
+		this.endpoint = config.endpoint || `${protocol}://customtypes.${this.host}`
 		this.token = config.token
 		this.fetchOptions = config.fetchOptions
 
