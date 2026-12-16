@@ -14,8 +14,8 @@ import {
 } from "./errors"
 import type { AbortSignalLike, FetchLike, RequestInitLike } from "./types"
 
-/** The default endpoint for the Prismic Custom Types API. */
-const DEFAULT_CUSTOM_TYPES_API_ENDPOINT = "https://customtypes.prismic.io"
+/** The default host of the Prismic platform. */
+const DEFAULT_HOST = "prismic.io"
 
 /** Configuration for creating a `CustomTypesClient`. */
 export type CustomTypesClientConfig = {
@@ -23,8 +23,16 @@ export type CustomTypesClientConfig = {
 	repositoryName: string
 
 	/**
-	 * The Prismic Custom Types API endpoint for the repository. The standard Custom Types API
-	 * endpoint will be used if no value is provided.
+	 * The host of the Prismic platform the repository lives on, such as `"eu.prismic.io"`. It is a
+	 * hostname with an optional port, without a protocol.
+	 *
+	 * @defaultValue `"prismic.io"`
+	 */
+	host?: string
+
+	/**
+	 * The Prismic Custom Types API endpoint for the repository. Use it only for a proxy. If no value
+	 * is provided, the endpoint is `https://customtypes.<host>`.
 	 */
 	endpoint?: string
 
@@ -104,8 +112,15 @@ export class CustomTypesClient {
 	repositoryName: string
 
 	/**
-	 * The Prismic Custom Types API endpoint for the repository. The standard Custom Types API
-	 * endpoint will be used if no value is provided.
+	 * The host of the Prismic platform the repository lives on, such as `"eu.prismic.io"`.
+	 *
+	 * @defaultValue `"prismic.io"`
+	 */
+	host: string
+
+	/**
+	 * The Prismic Custom Types API endpoint for the repository. If no value is provided, the endpoint
+	 * is `https://customtypes.<host>`.
 	 *
 	 * @defaultValue `https://customtypes.prismic.io`
 	 */
@@ -134,7 +149,10 @@ export class CustomTypesClient {
 	/** Create a client for the Prismic Custom Types API. */
 	constructor(config: CustomTypesClientConfig) {
 		this.repositoryName = config.repositoryName
-		this.endpoint = config.endpoint || DEFAULT_CUSTOM_TYPES_API_ENDPOINT
+		this.host = config.host || DEFAULT_HOST
+		this.endpoint =
+			config.endpoint ||
+			`${/(^|\.)(test|localhost)(:\d+)?$/.test(this.host) ? "http" : "https"}://customtypes.${this.host}`
 		this.token = config.token
 		this.fetchOptions = config.fetchOptions
 
