@@ -113,7 +113,7 @@ export class CustomTypesClient {
 	 *
 	 * @defaultValue `"prismic.io"`
 	 */
-	host: string
+	readonly host: string
 
 	/**
 	 * The Prismic Custom Types API endpoint for the repository. If no value is provided, the endpoint
