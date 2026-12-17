@@ -14,17 +14,23 @@ import {
 } from "./errors"
 import type { AbortSignalLike, FetchLike, RequestInitLike } from "./types"
 
-/** The default endpoint for the Prismic Custom Types API. */
-const DEFAULT_CUSTOM_TYPES_API_ENDPOINT = "https://customtypes.prismic.io"
-
 /** Configuration for creating a `CustomTypesClient`. */
 export type CustomTypesClientConfig = {
 	/** Name of the Prismic repository. */
 	repositoryName: string
 
 	/**
-	 * The Prismic Custom Types API endpoint for the repository. The standard Custom Types API
-	 * endpoint will be used if no value is provided.
+	 * The host of the Prismic platform the repository lives on, such as `"eu.prismic.io"`. It is a
+	 * hostname with an optional port, without a protocol (`"eu.prismic.io"`, not
+	 * `"https://eu.prismic.io"`).
+	 *
+	 * @defaultValue `"prismic.io"`
+	 */
+	host?: string
+
+	/**
+	 * The Prismic Custom Types API endpoint for the repository, such as a proxy. If no value is
+	 * provided, the endpoint is `https://customtypes.<host>`.
 	 */
 	endpoint?: string
 
@@ -104,8 +110,16 @@ export class CustomTypesClient {
 	repositoryName: string
 
 	/**
-	 * The Prismic Custom Types API endpoint for the repository. The standard Custom Types API
-	 * endpoint will be used if no value is provided.
+	 * The host of the Prismic platform the repository lives on, such as `"eu.prismic.io"`. It is not
+	 * used when `endpoint` is set.
+	 *
+	 * @defaultValue `"prismic.io"`
+	 */
+	readonly host: string
+
+	/**
+	 * The Prismic Custom Types API endpoint for the repository. If no value is provided, the endpoint
+	 * is `https://customtypes.<host>`.
 	 *
 	 * @defaultValue `https://customtypes.prismic.io`
 	 */
@@ -134,7 +148,14 @@ export class CustomTypesClient {
 	/** Create a client for the Prismic Custom Types API. */
 	constructor(config: CustomTypesClientConfig) {
 		this.repositoryName = config.repositoryName
-		this.endpoint = config.endpoint || DEFAULT_CUSTOM_TYPES_API_ENDPOINT
+		this.host = config.host || "prismic.io"
+		if (!/^[^/\\?#:@%\s]+(:\d+)?$/.test(this.host)) {
+			throw new Error(
+				`An invalid Prismic host was given: ${this.host}. Use a host without a protocol or path, such as "prismic.io" or "eu.prismic.io".`,
+			)
+		}
+		const protocol = /(^|\.)(test|localhost)(:\d+)?$/.test(this.host) ? "http" : "https"
+		this.endpoint = config.endpoint || `${protocol}://customtypes.${this.host}`
 		this.token = config.token
 		this.fetchOptions = config.fetchOptions
 

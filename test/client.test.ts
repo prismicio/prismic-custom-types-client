@@ -48,8 +48,45 @@ it("uses the default endpoint if none is provided", () => {
 		repositoryName: "repositoryName",
 		token: "token",
 	})
+	expect(client.host).toBe("prismic.io")
 	expect(client.endpoint).toBe("https://customtypes.prismic.io")
 })
+
+it.each([
+	["eu.prismic.io", "https://customtypes.eu.prismic.io"],
+	["wroom.io", "https://customtypes.wroom.io"],
+	["wroom.test", "http://customtypes.wroom.test"],
+	["localhost:8080", "http://customtypes.localhost:8080"],
+])("builds the default endpoint from the host %s", (host, endpoint) => {
+	const client = createClient({ repositoryName: "repositoryName", token: "token", host })
+	expect(client.host).toBe(host)
+	expect(client.endpoint).toBe(endpoint)
+})
+
+it("prefers the endpoint over the host", () => {
+	const client = createClient({
+		repositoryName: "repositoryName",
+		token: "token",
+		host: "eu.prismic.io",
+		endpoint: "https://example.com",
+	})
+	expect(client.host).toBe("eu.prismic.io")
+	expect(client.endpoint).toBe("https://example.com")
+})
+
+it.each(["https://eu.prismic.io", "eu.prismic.io/api", "eu.prismic.io\\api"])(
+	"throws for the invalid host %s, even with an endpoint",
+	(host) => {
+		expect(() =>
+			createClient({
+				repositoryName: "repositoryName",
+				token: "token",
+				host,
+				endpoint: "https://example.com",
+			}),
+		).toThrow(`An invalid Prismic host was given: ${host}.`)
+	},
+)
 
 it("supports custom endpoints that include /customtypes (for backwards compatiblity)", () => {
 	const client = createClient({
