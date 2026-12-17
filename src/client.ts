@@ -149,6 +149,11 @@ export class CustomTypesClient {
 	constructor(config: CustomTypesClientConfig) {
 		this.repositoryName = config.repositoryName
 		this.host = config.host || "prismic.io"
+		if (!/^[^/\\?#:@%\s]+(:\d+)?$/.test(this.host)) {
+			throw new Error(
+				`An invalid Prismic host was given: ${this.host}. Use a host without a protocol or path, such as "prismic.io" or "eu.prismic.io".`,
+			)
+		}
 		const protocol = /(^|\.)(test|localhost)(:\d+)?$/.test(this.host) ? "http" : "https"
 		this.endpoint = config.endpoint || `${protocol}://customtypes.${this.host}`
 		this.token = config.token
